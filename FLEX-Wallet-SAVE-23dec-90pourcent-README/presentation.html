@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX-Wallet - Présentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #16213e 50%, #0f0f23 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px 80px;
+            height: 95vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .slide.active { display: flex; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 { font-size: 3.5rem; margin-bottom: 20px; text-shadow: 0 0 30px rgba(186, 85, 211, 0.8); }
+        h2 { font-size: 2.5rem; margin-bottom: 15px; color: #c77dff; }
+        p { font-size: 1.4rem; line-height: 1.8; max-width: 900px; }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 40px 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(199, 125, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(138, 43, 226, 0.2);
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #7c3aed, #db2777);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            margin: 10px 5px;
+        }
+        
+        .currency { color: #a78bfa; font-weight: bold; }
+        
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(90deg, #7c3aed, #db2777);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .nav-btn:hover { transform: scale(1.05); box-shadow: 0 10px 40px rgba(124, 58, 237, 0.6); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .counter {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .notes {
+            position: fixed;
+            bottom: -300px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 40px;
+            border-top: 2px solid #7c3aed;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            transition: bottom 0.4s ease-out;
+            z-index: 99;
+        }
+        
+        .notes.active { bottom: 0; }
+        
+        .slide-number {
+            position: fixed;
+            top: 30px;
+            left: 40px;
+            color: #a78bfa;
+            font-size: 1.1rem;
+        }
+        
+        .emoji { font-size: 2rem; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div class="slide-number">1 / 10</div>
+    
+    <!-- Diapo 1 -->
+    <div class="slide active" id="slide-1">
+        <h1><span class="emoji">💳</span>FLEX-Wallet</h1>
+        <h2>Portefeuille Électronique Multi-Devises</h2>
+        <p style="margin-top: 30px; font-size: 1.6rem;">Projet de groupe - INF151</p>
+    </div>
+    
+    <!-- Diapo 2 -->
+    <div class="slide" id="slide-2">
+        <h2><span class="emoji">📱</span>C'est quoi FLEX-Wallet ?</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>4 Fonctionnalités principales :</strong></p>
+            <span class="badge">💰 Dépôt</span>
+            <span class="badge">📤 Retrait</span>
+            <span class="badge">🔄 Transfert</span>
+            <span class="badge">📜 Historique</span>
+        </div>
+        <p style="margin-top: 30px; font-size: 1.4rem;"><strong>4 Wallets disponibles :</strong></p>
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+            <span class="badge currency">XAF</span>
+            <span class="badge currency">EUR</span>
+            <span class="badge currency">USD</span>
+            <span class="badge currency">NGN</span>
+        </div>
+    </div>
+    
+    <!-- Diapo 3 -->
+    <div class="slide" id="slide-3">
+        <h2><span class="emoji">📦</span>Ce qu'on a téléchargé</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Tech Stack :</strong></p>
+            <span class="badge">☕ Java JDK 17</span>
+            <span class="badge">📦 Maven</span>
+            <span class="badge">🚀 Spring Boot</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Dans pom.xml :</strong></p>
+            <span class="badge">🌐 Web</span>
+            <span class="badge">💾 JPA</span>
+            <span class="badge">🗄️ H2</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Format de données :</strong></p>
+            <span class="badge">📋 JSON</span>
+        </div>
+    </div>
+    
+    <!-- Diapo 4 -->
+    <div class="slide" id="slide-4">
+        <h2><span class="emoji">🏗️</span>Structure du projet</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Architecture en couches :</strong></p>
+            <div style="display: flex; justify-content: center; gap: 15px; align-items: center; font-size: 1.4rem;">
+                <span class="badge">🖥️ Frontend</span>
+                <span>➡️</span>
+                <span class="badge">🎮 Controller</span>
+                <span>➡️</span>
+                <span class="badge">⚙️ Service</span>
+                <span>➡️</span>
+                <span class="badge">📂 Repository</span>
+                <span>➡️</span>
+                <span class="badge">💿 Base de données</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Diapo 5 -->
+    <div class="slide" id="slide-5">
+        <h2><span class="emoji">🗃️</span>Les structures de données</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>User :</strong></p>
+            <span class="badge">👤 Qui ?</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Wallet :</strong></p>
+            <span class="badge">💰 Combien ?</span>
+            <span class="badge">🌍 Quelle devise ?</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Transaction :</strong></p>
+            <span class="badge">📝 Qui a envoyé quoi ?</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>ExchangeRate :</strong></p>
+            <span class="badge">💱 Taux de conversion</span>
+        </div>
+    </div>
+    
+    <!-- Diapo 6 -->
+    <div class="slide" id="slide-6">
+        <h2><span class="emoji">📥</span>Exemple : Dépôt 50 000 XAF</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Flux de données :</strong></p>
+            <div style="display: flex; justify-content: center; gap: 15px; align-items: center; font-size: 1.3rem;">
+                <span class="badge">📄 index.html</span>
+                <span>➡️</span>
+                <span class="badge">📋 JSON</span>
+                <span>➡️</span>
+                <span class="badge">🎮 Controller</span>
+                <span>➡️</span>
+                <span class="badge">⚙️ Service</span>
+                <span>➡️</span>
+                <span class="badge">📂 Repository</span>
+                <span>➡️</span>
+                <span class="badge">💿 Base</span>
+                <span>➡️</span>
+                <span class="badge">📋 Réponse JSON</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Diapo 7 -->
+    <div class="slide" id="slide-7">
+        <h2><span class="emoji">📈</span>Avancement étape par étape</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>Progression du projet :</strong></p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                <span class="badge">📥 Téléchargements</span>
+                <span class="badge">📄 pom.xml</span>
+                <span class="badge">🗃️ Entités</span>
+                <span class="badge">🎮 Controller/Service</span>
+                <span class="badge">🖥️ Frontend</span>
+                <span class="badge">✅ Corrections</span>
+                <span class="badge">💜 Design violet</span>
+                <span class="badge">📖 README</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Diapo 8 -->
+    <div class="slide" id="slide-8">
+        <h2><span class="emoji">⚠️</span>Difficultés rencontrées</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Types incompatibles :</strong></p>
+            <span class="badge">Optional vs User</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Méthodes manquantes :</strong></p>
+            <span class="badge">BigDecimal</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Conflits de packages :</strong></p>
+            <span class="badge">com.example</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Outils :</strong></p>
+            <span class="badge">Bionic boucle sur index.html</span>
+        </div>
+    </div>
+    
+    <!-- Diapo 9 -->
+    <div class="slide" id="slide-9">
+        <h2><span class="emoji">✅</span>Solutions apportées</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Méthodologie :</strong></p>
+            <span class="badge">📖 Lire avant de corriger</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Gestion Optional :</strong></p>
+            <span class="badge">orElseThrow()</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Régression :</strong></p>
+            <span class="badge">Revenir à l'état qui compilait</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Sécurité :</strong></p>
+            <span class="badge">Sauvegardes régulières</span>
+        </div>
+    </div>
+    
+    <!-- Diapo 10 -->
+    <div class="slide" id="slide-10">
+        <h2><span class="emoji">🎯</span>Conclusion</h2>
+        <div class="card" style="margin-top: 30px;">
+            <p style="font-size: 1.6rem; margin-bottom: 20px;"><strong>✅ Application fonctionnelle</strong></p>
+            <span class="badge">🎓 Prête à être présentée</span>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <p style="font-size: 1.6rem; margin-bottom: 15px;"><strong>Perspectives :</strong></p>
+            <span class="badge">📱 Mobile Money</span>
+            <span class="badge">🔐 Code PIN</span>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="previousSlide()">← Précédent</button>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Suivant →</button>
+    </div>
+    
+    <!-- Notes de présentateur -->
+    <div class="notes" id="notes">
+        <!-- Les notes s'affichent ici quand la touche N est pressée -->
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.querySelector('.slide-number');
+        const notesEl = document.getElementById('notes');
+        
+        // Notes pour chaque diapo (index correspond au slide-1, slide-2, etc.)
+        const notesData = [
+            "Bonjour, nous présentons FLEX-Wallet, une application web de portefeuille électronique multi-devises réalisée en Java Spring Boot.",
+            "L'utilisateur peut déposer, retirer, transférer de l'argent, et consulter son historique. Il a 4 wallets, un par devise.",
+            "Java exécute le code. Maven télécharge les librairies listées dans pom.xml et lance l'appli. Spring Boot crée le serveur web. JSON échange les données entre la page et Java.",
+            "Architecture en couches. Le Controller reçoit le JSON, le Service fait la logique métier, le Repository parle à la base. Chaque couche a un rôle précis.",
+            "User représente la personne. Wallet stocke le solde par devise. Transaction garde la trace de tout. ExchangeRate permet de convertir, par exemple 1 EUR = 655 XAF.",
+            "Alice envoie 50000 en JSON, le Controller reçoit, le Service augmente le balance du Wallet XAF, crée une Transaction DEPOSIT, et renvoie le nouveau solde.",
+            "On a avancé progressivement, pas d'un coup. D'abord l'installation, puis la structure, puis la logique, puis l'interface, puis les corrections.",
+            "Les erreurs principales venaient de types incompatibles, de méthodes appelées mais non créées, et de mauvais packages. Bionic bouclait aussi sur index.html.",
+            "On a appris à lire les fichiers avant de corriger, à gérer Optional proprement, et à faire des sauvegardes pour ne pas tout perdre.",
+            "Le projet est fonctionnel. En perspective, on pourrait ajouter Mobile Money et une sécurité par code PIN. Merci, nous sommes prêts pour vos questions."
+        ];
+        
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            
+            const btnPrev = document.getElementById('prevBtn');
+            const btnNext = document.getElementById('nextBtn');
+            
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === slides.length - 1;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+        
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+        
+        // Navigation clavier
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            } else if (e.key.toLowerCase() === 'n') {
+                notesEl.classList.toggle('active');
+            }
+        });
+        
+        // Initialisation
+        updateSlide();
+    </script>
+</body>
+</html>

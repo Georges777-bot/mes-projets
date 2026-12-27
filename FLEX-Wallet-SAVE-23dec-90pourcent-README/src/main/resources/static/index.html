@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLEX-Wallet</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,sans-serif;margin:0;background:linear-gradient(135deg,#f8fafc 0%,#e2e8f0 100%);color:#1e293b;line-height:1.6}
+header{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;padding:24px 20px;box-shadow:0 4px 12px rgba(79,70,229,0.2)}header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-0.5px}
+main{max-width:900px;margin:24px auto;padding:0 16px}.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05),0 2px 4px -1px rgba(0,0,0,0.03);border:1px solid #f1f5f9}
+input,select,button{padding:12px;border-radius:10px;border:1px solid #e2e8f0;width:100%;box-sizing:border-box;margin:6px 0;font-size:14px;transition:all 0.2s}input:focus,select:focus{outline:none;border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,0.1)}button{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;border:none;cursor:pointer;font-weight:600;transition:transform 0.2s,box-shadow 0.2s}button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(79,70,229,0.3)}button.sec{background:#e2e8f0;color:#475569;font-weight:500}button.sec:hover{background:#cbd5e1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.wallet{border:1px solid #f1f5f9;border-radius:12px;padding:14px;background:#fafafa}.wallet b{font-size:22px;color:#1e293b}
+#msg{white-space:pre-wrap;background:linear-gradient(135deg,#1e293b 0%,#334155 100%);color:#d1fae5;padding:14px;border-radius:12px;font-size:13px;min-height:56px;font-family:'JetBrains Mono',monospace}
+h3{margin:0 0 12px 0;color:#334155;font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px}
+</style></head><body>
+<header><h1>💳 FLEX-Wallet</h1><div style="font-size:14px;opacity:0.95">XAF • EUR • USD • NGN | Frais 2.5% + 100 | Taxe 19.25% sur frais</div></header>
+<main>
+<div class="card"><h3><span style="font-size:18px">🔐</span> Connexion / Inscription</h3>
+<input id="name" placeholder="Nom complet (pour inscription)"><input id="email" placeholder="Email" value="alice@persist.com">
+<input id="pin" placeholder="PIN" value="1234" type="password">
+<div class="grid"><button onclick="register()">S'inscrire</button><button class="sec" onclick="login()">Se connecter</button><button class="sec" onclick="logout()">Déconnexion</button></div>
+<div style="margin-top:8px;font-size:14px;color:#64748b">Connecté : <b id="me">-</b> (ID: <span id="myId">-</span>)</div></div>
+
+<div class="card"><h3><span style="font-size:18px">💼</span> Mes portefeuilles</h3><button onclick="loadWallets()" style="background:#e2e8f0;color:#475569;font-weight:500;cursor:pointer;padding:8px;border-radius:8px;border:none">🔄 Actualiser</button><div id="wallets" class="grid"></div></div>
+
+<div class="card"><h3><span style="font-size:18px">💰</span> Dépôt</h3><div class="grid"><select id="depCur"><option>XAF</option><option>EUR</option><option>USD</option><option>NGN</option></select><input id="depAmt" type="number" value="50000"></div><button onclick="deposit()">Déposer</button></div>
+<div class="card"><h3><span style="font-size:18px">📤</span> Retrait</h3><div class="grid"><select id="wdCur"><option>XAF</option><option>EUR</option><option>USD</option><option>NGN</option></select><input id="wdAmt" type="number" value="5000"></div><button onclick="withdraw()">Retirer</button></div>
+
+<div class="card"><h3><span style="font-size:18px">🔄</span> Transfert</h3><input id="toId" placeholder="ID destinataire (ex: 2)" type="number">
+<div class="grid"><select id="fromCur"><option>XAF</option><option>EUR</option><option>USD</option><option>NGN</option></select><select id="toCur"><option>NGN</option><option>XAF</option><option>EUR</option><option>USD</option></select></div>
+<input id="amount" type="number" value="10000"><button onclick="transfer()">Envoyer</button><div id="rateInfo"></div></div>
+
+<div class="card"><h3><span style="font-size:18px">📜</span> Historique</h3><button onclick="history()" style="background:#e2e8f0;color:#475569;font-weight:500;cursor:pointer;padding:8px;border-radius:8px;border:none">Voir mes transactions</button><div id="hist"></div></div>
+<div class="card"><h3><span style="font-size:18px">🔌</span> Réponse API</h3><div id="msg">Prêt.</div></div>
+</main>
+<script>
+const API=''; let userId=localStorage.getItem('uid')||'';
+function show(x){document.getElementById('msg').textContent=typeof x==='string'?x:JSON.stringify(x,null,2)}
+async function api(p,body){const r=await fetch(API+p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const t=await r.text();let j;try{j=JSON.parse(t)}catch{j=t}if(!r.ok)throw new Error('HTTP '+r.status+' : '+(j.error||t));return j}
+async function register(){try{const u=await api('/api/auth/register',{fullName:document.getElementById('name').value||'Test',emailOrUsername:document.getElementById('email').value,pin:document.getElementById('pin').value});setUser(u);show(u)}catch(e){show(e.message)}}
+async function login(){try{const u=await api('/api/auth/login',{emailOrUsername:document.getElementById('email').value,pin:document.getElementById('pin').value});setUser(u);show(u)}catch(e){show('Login échoué, essaie Inscription. '+e.message)}}
+function setUser(u){userId=u.id;localStorage.setItem('uid',u.id);document.getElementById('me').textContent=u.fullName;document.getElementById('myId').textContent=u.id;loadWallets();history()}
+async function loadWallets(){if(!userId)return;try{const w=await api('/api/wallets/'+userId);document.getElementById('wallets').innerHTML=w.map(x=>`<div class="wallet">${x.currencyCode}<br><b>${x.balance}</b></div>`).join('')}catch(e){show(e.message)}}
+async function deposit(){try{const r=await api('/api/transactions/deposit',{userId:+userId,currency:document.getElementById('depCur').value,amount:+document.getElementById('depAmt').value});show(r);loadWallets()}catch(e){show(e.message)}}
+async function withdraw(){try{const r=await api('/api/transactions/withdraw',{userId:+userId,currency:document.getElementById('wdCur').value,amount:+document.getElementById('wdAmt').value});show(r);loadWallets();history()}catch(e){show(e.message)}}
+async function logout(){userId=null;localStorage.removeItem('userId');document.getElementById('wallets').innerHTML='';document.getElementById('hist').innerHTML='';show('Déconnecté');}
+async function transfer(){try{const r=await api('/api/transactions/transfer',{senderUserId:+userId,receiverUserId:+document.getElementById('toId').value,sourceCurrency:document.getElementById('fromCur').value,targetCurrency:document.getElementById('toCur').value,sourceAmount:+document.getElementById('amount').value});show(r);loadWallets();history()}catch(e){show(e.message)}}
+async function history(){if(!userId)return;try{const h=await api('/api/transactions/'+userId);document.getElementById('hist').innerHTML=(Array.isArray(h)?h:[]).slice(-5).reverse().map(t=>`<div style="padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px">${t.transactionType} ${t.sourceAmount} ${t.sourceCurrency} → ${t.targetAmount} ${t.targetCurrency} | Frais ${t.totalFee||0} | ${t.status}</div>`).join('')||'Aucune transaction'}catch(e){show(e.message)}}
+if(userId){document.getElementById('myId').textContent=userId;loadWallets();history()}
+</script></body></html>

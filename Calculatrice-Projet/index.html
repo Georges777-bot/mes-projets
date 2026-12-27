@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice Scientifique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a4f2c 0%, #1a6b3d 50%, #0a4f2c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: #0d3b20;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .title {
+            text-align: center;
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        .display {
+            background: linear-gradient(135deg, #0a1f0e 0%, #0d2b14 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: right;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .display-previous {
+            color: #6b9c7e;
+            font-size: 14px;
+            min-height: 20px;
+            margin-bottom: 5px;
+        }
+
+        .display-current {
+            color: #a8f5c3;
+            font-size: 36px;
+            font-weight: bold;
+            word-wrap: break-word;
+            overflow-x: auto;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            height: 65px;
+            font-weight: bold;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-number {
+            background: #d4d4d4;
+            color: #1a1a1a;
+        }
+
+        .btn-number:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-operator {
+            background: #8b9da3;
+            color: #fff;
+        }
+
+        .btn-operator:hover {
+            background: #7a8c96;
+        }
+
+        .btn-scientific {
+            background: #4a5f6e;
+            color: #fff;
+            font-size: 16px;
+            height: 50px;
+        }
+
+        .btn-scientific:hover {
+            background: #3d5260;
+        }
+
+        .btn-equal {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: #fff;
+            font-size: 24px;
+            height: 75px;
+        }
+
+        .btn-equal:hover {
+            background: linear-gradient(135deg, #86efac 0%, #4ade80 100%);
+        }
+
+        .btn-clear {
+            background: #4a5f6e;
+            color: #ffcccc;
+        }
+
+        .btn-clear:hover {
+            background: #3d5260;
+        }
+
+        .btn-delete {
+            background: #8b9da3;
+            color: #fff;
+        }
+
+        .btn-delete:hover {
+            background: #7a8c96;
+        }
+
+        .history {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #1a4d30;
+        }
+
+        .history-title {
+            color: #fff;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #a8f5c3;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .history-item span {
+            display: block;
+        }
+
+        .history-item .result {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        @media (max-width: 450px) {
+            .calculator {
+                padding: 15px;
+            }
+
+            button {
+                height: 60px;
+            }
+
+            .btn-scientific, .btn-equal {
+                height: auto;
+            }
+
+            .display-current {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1 class="title">Calculatrice Scientifique 🧮</h1>
+        
+        <div class="display">
+            <div class="display-previous" id="previous"></div>
+            <div class="display-current" id="current">0</div>
+        </div>
+
+        <div class="buttons">
+            <!-- Ligne 1 - Scientifique -->
+            <button class="btn-scientific" onclick="handleScientific('sin')">sin</button>
+            <button class="btn-scientific" onclick="handleScientific('cos')">cos</button>
+            <button class="btn-scientific" onclick="handleScientific('tan')">tan</button>
+            <button class="btn-scientific" onclick="handleScientific('log')">log</button>
+
+            <!-- Ligne 2 - Scientifique -->
+            <button class="btn-scientific" onclick="handleScientific('ln')">ln</button>
+            <button class="btn-scientific" onclick="insertValue('π')">π</button>
+            <button class="btn-scientific" onclick="handleScientific('sqrt')">√</button>
+            <button class="btn-scientific" onclick="handleScientific('mod')">mod</button>
+
+            <!-- Ligne 3 - Scientifique -->
+            <button class="btn-scientific" onclick="insertValue('^2')">x²</button>
+            <button class="btn-scientific" onclick="insertValue('(')">(</button>
+            <button class="btn-scientific" onclick="insertValue(')')">)</button>
+            <button class="btn-clear" onclick="clearDisplay()">C</button>
+
+            <!-- Ligne 4 - Chiffres -->
+            <button class="btn-number" onclick="insertValue('7')">7</button>
+            <button class="btn-number" onclick="insertValue('8')">8</button>
+            <button class="btn-number" onclick="insertValue('9')">9</button>
+            <button class="btn-operator" onclick="insertValue('/')">÷</button>
+
+            <!-- Ligne 5 - Chiffres -->
+            <button class="btn-number" onclick="insertValue('4')">4</button>
+            <button class="btn-number" onclick="insertValue('5')">5</button>
+            <button class="btn-number" onclick="insertValue('6')">6</button>
+            <button class="btn-operator" onclick="insertValue('*')">×</button>
+
+            <!-- Ligne 6 - Chiffres -->
+            <button class="btn-number" onclick="insertValue('1')">1</button>
+            <button class="btn-number" onclick="insertValue('2')">2</button>
+            <button class="btn-number" onclick="insertValue('3')">3</button>
+            <button class="btn-operator" onclick="insertValue('-')">-</button>
+
+            <!-- Ligne 7 - Chiffres -->
+            <button class="btn-number" onclick="insertValue('.')">.</button>
+            <button class="btn-number" onclick="insertValue('0')">0</button>
+            <button class="btn-delete" onclick="deleteLast()">⌫</button>
+            <button class="btn-operator" onclick="insertValue('+')">+</button>
+
+            <!-- Ligne 8 - Pourcentage et égal -->
+            <button class="btn-scientific" onclick="insertValue('%')">%</button>
+            <button class="btn-equal" colspan="2" style="grid-column: span 2;" onclick="calculate()">=</button>
+        </div>
+
+        <div class="history">
+            <h3 class="history-title">Historique</h3>
+            <div class="history-list" id="history"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentInput = '0';
+        let previousResult = '';
+        const historyList = document.getElementById('history');
+        const displayCurrent = document.getElementById('current');
+        const displayPrevious = document.getElementById('previous');
+        
+        // Stockage de l'historique (max 5)
+        let calculationHistory = [];
+
+        function updateDisplay() {
+            displayCurrent.textContent = currentInput;
+        }
+
+        function insertValue(value) {
+            if (currentInput === '0' && value !== '.') {
+                currentInput = value;
+            } else if (value === '.' && currentInput.endsWith('.')) {
+                return;
+            } else if (['+', '-', '*', '/', '%'].includes(value) && 
+                       ['+', '-', '*', '/', '%', ')'].some(op => currentInput.endsWith(op))) {
+                return;
+            } else {
+                currentInput += value;
+            }
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            displayPrevious.textContent = '';
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function handleScientific(func) {
+            if (currentInput === 'Entre un nombre d\'abord !') {
+                clearDisplay();
+            }
+
+            try {
+                let value;
+                
+                switch(func) {
+                    case 'sin':
+                        value = parseFloat(currentInput);
+                        break;
+                    case 'cos':
+                        value = parseFloat(currentInput);
+                        break;
+                    case 'tan':
+                        value = parseFloat(currentInput);
+                        break;
+                    case 'log':
+                        value = parseFloat(currentInput);
+                        break;
+                    case 'ln':
+                        value = parseFloat(currentInput);
+                        break;
+                    case 'sqrt':
+                        value = Math.sqrt(parseFloat(currentInput));
+                        currentInput = value.toString();
+                        addToHistory('√(' + previousResult + ')', currentInput);
+                        updateDisplay();
+                        return;
+                    case '^2':
+                        value = Math.pow(parseFloat(currentInput), 2);
+                        currentInput = value.toString();
+                        addToHistory('(' + previousResult + ')²', currentInput);
+                        updateDisplay();
+                        return;
+                    default:
+                        return;
+                }
+
+                if (isNaN(value)) {
+                    currentInput = 'Entre un nombre d\'abord !';
+                    displayPrevious.textContent = '';
+                } else {
+                    let resultText;
+                    switch(func) {
+                        case 'sin':
+                            resultText = Math.sin(degToRad(value)).toFixed(6);
+                            break;
+                        case 'cos':
+                            resultText = Math.cos(degToRad(value)).toFixed(6);
+                            break;
+                        case 'tan':
+                            resultText = Math.tan(degToRad(value)).toFixed(6);
+                            break;
+                        case 'log':
+                            if (value <= 0) {
+                                currentInput = 'Erreur';
+                            } else {
+                                resultText = Math.log10(value).toFixed(6);
+                            }
+                            break;
+                        case 'ln':
+                            if (value <= 0) {
+                                currentInput = 'Erreur';
+                            } else {
+                                resultText = Math.log(value).toFixed(6);
+                            }
+                            break;
+                    }
+
+                    if (!isNaN(parseFloat(resultText))) {
+                        currentInput = parseFloat(resultText).toString();
+                        addToHistory(func + '(' + previousResult + ')', currentInput);
+                    } else {
+                        currentInput = 'Erreur';
+                    }
+                }
+            } catch (e) {
+                currentInput = 'Erreur';
+            }
+            
+            displayPrevious.textContent = '';
+        }
+
+        function degToRad(degrees) {
+            return degrees * Math.PI / 180;
+        }
+
+        function calculate() {
+            try {
+                let expression = currentInput;
+                
+                // Remplacer les symboles pour l'évaluation
+                expression = expression.replace(/×/g, '*')
+                                     .replace(/÷/g, '/')
+                                     .replace(/\^2/g, '**2');
+
+                // Évaluer avec sécurité
+                const result = Function('"use strict";return (' + expression + ')')();
+
+                if (isNaN(result) || !isFinite(result)) {
+                    currentInput = 'Impossible !';
+                } else {
+                    currentInput = parseFloat(result.toFixed(8)).toString();
+                    
+                    // Ajouter à l'historique
+                    addToHistory(currentInput, result);
+                }
+                
+                displayPrevious.textContent = '';
+            } catch (e) {
+                currentInput = 'Erreur';
+                displayPrevious.textContent = '';
+            }
+        }
+
+        function addToHistory(expression, result) {
+            if (calculationHistory.length >= 5) {
+                calculationHistory.shift();
+            }
+            
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            item.innerHTML = `<span>${expression} = </span><span class="result">${result}</span>`;
+            historyList.insertBefore(item, historyList.firstChild);
+            
+            calculationHistory.unshift({ expression, result });
+        }
+
+        // Gestion du clavier PC
+        document.addEventListener('keydown', function(e) {
+            const key = e.key;
+            
+            if (/[0-9]/.test(key)) {
+                insertValue(key);
+            } else if (key === '.') {
+                insertValue('.');
+            } else if (['+', '-', '*', '/', '%'].includes(key)) {
+                let op;
+                switch(key) {
+                    case '+': op = '+'; break;
+                    case '-': op = '-'; break;
+                    case '*': op = '×'; break;
+                    case '/': op = '÷'; break;
+                    case '%': op = '%'; break;
+                }
+                insertValue(op);
+            } else if (key === 'Enter' || key === '=') {
+                e.preventDefault();
+                calculate();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            } else if (key === 'Escape') {
+                clearDisplay();
+            } else if (key === '(') {
+                insertValue('(');
+            } else if (key === ')') {
+                insertValue(')');
+            }
+        });
+
+        // Initialisation
+        updateDisplay();
+    </script>
+</body>
+</html>
