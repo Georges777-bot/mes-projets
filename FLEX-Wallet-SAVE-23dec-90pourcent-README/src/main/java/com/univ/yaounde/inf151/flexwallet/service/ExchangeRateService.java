@@ -20,28 +20,30 @@ public class ExchangeRateService {
         this.exchangeRateRepository = exchangeRateRepository;
     }
 
-    /**
-     * Initialise les taux de change par défaut pour la démo.
-     * Taux simple : 1 XAF = 1.8 NGN, donc 1 USD ≈ 4200 NGN (si 1 USD = 55556 XAF)
-     */
     @PostConstruct
     public void initExchangeRates() {
-        // Ajouter les taux démo si n'existent pas déjà
-        if (!exchangeRateRepository.findByFromCurrencyAndToCurrency("XAF", "NGN").isPresent()) {
-            ExchangeRate rate = new ExchangeRate();
-            rate.setFromCurrency("XAF");
-            rate.setToCurrency("NGN");
-            rate.setRate(new BigDecimal("1.8"));
-            rate.setUpdatedBy("system");
-            exchangeRateRepository.save(rate);
-        }
-        if (!exchangeRateRepository.findByFromCurrencyAndToCurrency("USD", "NGN").isPresent()) {
-            ExchangeRate rate = new ExchangeRate();
-            rate.setFromCurrency("USD");
-            rate.setToCurrency("NGN");
-            rate.setRate(new BigDecimal("1100"));
-            rate.setUpdatedBy("system");
-            exchangeRateRepository.save(rate);
+        addRateIfAbsent("XAF", "NGN", "1.8");
+        addRateIfAbsent("NGN", "XAF", "0.55");
+        addRateIfAbsent("XAF", "USD", "0.0016");
+        addRateIfAbsent("USD", "XAF", "625");
+        addRateIfAbsent("XAF", "EUR", "0.001524");
+        addRateIfAbsent("EUR", "XAF", "656");
+        addRateIfAbsent("USD", "NGN", "1100");
+        addRateIfAbsent("NGN", "USD", "0.0009");
+        addRateIfAbsent("EUR", "USD", "1.05");
+        addRateIfAbsent("USD", "EUR", "0.95");
+        addRateIfAbsent("EUR", "NGN", "1155");
+        addRateIfAbsent("NGN", "EUR", "0.00086");
+    }
+
+    private void addRateIfAbsent(String from, String to, String rate) {
+        if (!exchangeRateRepository.findByFromCurrencyAndToCurrency(from, to).isPresent()) {
+            ExchangeRate r = new ExchangeRate();
+            r.setFromCurrency(from);
+            r.setToCurrency(to);
+            r.setRate(new BigDecimal(rate));
+            r.setUpdatedBy("system");
+            exchangeRateRepository.save(r);
         }
     }
 
