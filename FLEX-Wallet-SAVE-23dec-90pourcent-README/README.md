@@ -50,4 +50,4 @@ Projet INF151 - Universite de Yaounde I.
     cd FLEX-Wallet-SAVE-23dec-90pourcent-README
     mvn spring-boot:run
 
-Puis ouvrir http://localhost:8080
+Puis ouvrir http://localhost:8082
