@@ -1,11 +1,11 @@
 data/
 
-target/
-_archive_old_project/
-calculateur_notes/
-controller/
-repository/
-service/
-data/
+/target/
+/_archive_old_project/
+/calculateur_notes/
+/controller/
+/repository/
+/service/
+/data/
 *.class
 *.bak
