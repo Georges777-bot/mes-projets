@@ -40,6 +40,18 @@ public class TransactionController {
         return transactionService.transfer(senderUserId, receiverUserId, sourceCurrency, targetCurrency, sourceAmount);
     }
 
+
+    // FR-08
+    @PostMapping("/merchant-payment")
+    public Transaction merchantPayment(@RequestBody Map<String, Object> body) {
+        Long senderUserId = ((Number) body.get("senderUserId")).longValue();
+        Long merchantUserId = ((Number) body.get("merchantUserId")).longValue();
+        String sourceCurrency = (String) body.get("sourceCurrency");
+        String targetCurrency = (String) body.get("targetCurrency");
+        BigDecimal sourceAmount = new BigDecimal(body.get("sourceAmount").toString());
+        return transactionService.merchantPayment(senderUserId, merchantUserId, sourceCurrency, targetCurrency, sourceAmount);
+    }
+
     @PostMapping("/deposit")
     public Transaction deposit(@RequestBody Map<String, Object> body) {
         Long userId = ((Number) body.get("userId")).longValue();

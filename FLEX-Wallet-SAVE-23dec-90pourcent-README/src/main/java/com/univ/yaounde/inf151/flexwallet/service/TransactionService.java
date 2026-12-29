@@ -90,6 +90,51 @@ public Transaction transfer(Long senderUserId, Long receiverUserId, String sourc
 
     return transactionRepository.save(transaction);
 }
+
+    // FR-08 - Commission marchand 1%
+    @Transactional
+    public Transaction merchantPayment(Long senderUserId, Long merchantUserId, String sourceCurrency, String targetCurrency, BigDecimal sourceAmount) {
+        var sender = userService.findById(senderUserId).orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé"));
+        var merchant = userService.findById(merchantUserId).orElseThrow(() -> new IllegalArgumentException("Marchand non trouvé"));
+        if (String.valueOf(sender.getStatus()).equalsIgnoreCase("FROZEN") || String.valueOf(merchant.getStatus()).equalsIgnoreCase("FROZEN")) {
+            throw new IllegalArgumentException("Compte gelé, paiement refusé");
+        }
+        BigDecimal rate = exchangeRateService.getRate(sourceCurrency, targetCurrency);
+        BigDecimal targetAmount = sourceAmount.multiply(rate);
+        BigDecimal percentageFee = sourceAmount.multiply(new BigDecimal("0.025"));
+        BigDecimal fixedFee = new BigDecimal("100");
+        BigDecimal totalFee = percentageFee.add(fixedFee);
+        BigDecimal taxRate = new BigDecimal("0.1925");
+        BigDecimal taxAmount = totalFee.multiply(taxRate);
+        BigDecimal senderDebit = sourceAmount.add(totalFee).add(taxAmount);
+        BigDecimal commissionRate = new BigDecimal("0.01");
+        BigDecimal commissionAmount = targetAmount.multiply(commissionRate);
+        BigDecimal receiverCredit = targetAmount.subtract(commissionAmount);
+        walletService.debitWallet(senderUserId, sourceCurrency, senderDebit);
+        walletService.creditWallet(merchantUserId, targetCurrency, receiverCredit);
+        Transaction transaction = new Transaction();
+        transaction.setSenderUser(sender);
+        transaction.setReceiverUser(merchant);
+        transaction.setTransactionType("MERCHANT_PAYMENT");
+        transaction.setStatus("COMPLETED");
+        transaction.setCreatedAt(LocalDateTime.now());
+        transaction.setSourceCurrency(sourceCurrency);
+        transaction.setTargetCurrency(targetCurrency);
+        transaction.setSourceAmount(sourceAmount);
+        transaction.setTargetAmount(targetAmount);
+        if (!sourceCurrency.equals(targetCurrency)) { exchangeRateService.findEntity(sourceCurrency, targetCurrency).ifPresent(transaction::setExchangeRateUsed); }
+        transaction.setPercentageFee(new BigDecimal("2.5"));
+        transaction.setFixedFee(fixedFee);
+        transaction.setTotalFee(totalFee);
+        transaction.setTaxRate(taxRate);
+        transaction.setTaxAmount(taxAmount);
+        transaction.setCommissionRate(commissionRate);
+        transaction.setCommissionAmount(commissionAmount);
+        transaction.setSenderDebit(senderDebit);
+        transaction.setReceiverCredit(receiverCredit);
+        return transactionRepository.save(transaction);
+    }
+
     @Transactional
     public Transaction deposit(Long userId, String currency, BigDecimal amount) {
         User user = userService.findById(userId).orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé"));
